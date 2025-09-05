@@ -6,7 +6,7 @@ En esta tarea, deberás a implementar la lógica de validación central para un 
 
 ## Objetivos de Aprendizaje
 
-Al completar esta tarea, vas a:
+Al completar esta asignación, vas a:
 
 1. **Comprender el Modelo UTXO**: Aprender cómo funcionan las transacciones estilo Bitcoin usando el modelo UTXO
 2. **Implementar Validación de Transacciones**: Construir la lógica central que asegura la integridad de las transacciones
@@ -14,7 +14,7 @@ Al completar esta tarea, vas a:
 4. **Gestionar Transiciones de Estado**: Rastrear cómo el procesamiento de transacciones cambia el estado del sistema
 5. **Optimizar Representación de Datos**: Explorar codificación binaria para transacciones eficientes en espacio (bonus)
 
-## Tareas
+## Tareas de la Asignación
 
 ### Tarea 1: Implementar Validación de Transacciones (Requerido)
 
@@ -55,7 +55,7 @@ const isValid = CryptoUtils.verify(transactionData, input.signature, utxo.owner)
 
 ### Tarea 2: Desafío de Codificación Binaria (Bonus)
 
-Si completás la tarea principal, implementá codificación binaria en `src/utils/binary-encoding.ts`:
+Si completás la asignación principal, implementá codificación binaria en `src/utils/binary-encoding.ts`:
 
 1. **Método Encode**: Convertir objetos Transaction a representación binaria compacta
 2. **Método Decode**: Reconstruir objetos Transaction desde datos binarios
@@ -68,9 +68,7 @@ Si completás la tarea principal, implementá codificación binaria en `src/util
 
 ## Criterios de Calificación
 
-Esta tarea vale **5 puntos** del total del curso.
-
-### Requerido:
+### Requerido (80% de la calificación):
 - [ ] Todos los UTXOs de entrada existen y no están gastados
 - [ ] El monto total de entrada iguala al monto total de salida
 - [ ] Todas las firmas son válidas
@@ -78,7 +76,7 @@ Esta tarea vale **5 puntos** del total del curso.
 - [ ] Todas las pruebas requeridas pasan
 - [ ] El código está limpio y bien comentado
 
-### Bonus (no cuenta para la calificación):
+### Bonus (20% adicional):
 - [ ] Codificación/decodificación binaria implementada correctamente
 - [ ] Ahorros significativos de espacio demostrados
 - [ ] Casos extremos adicionales manejados
@@ -118,57 +116,10 @@ npm run test:verbose
 
 ## Pautas de Entrega
 
-### Proceso de Entrega con GitHub Classroom
-
-Esta tarea se gestiona a través de **GitHub Classroom**. Seguí estos pasos para entregar tu trabajo:
-
-1. **Aceptar la Tarea**: Hacé clic en el enlace de GitHub Classroom proporcionado por el profesor
-2. **Clonar tu Repositorio**: GitHub creará automáticamente un repositorio personal para vos
-3. **Desarrollar la Solución**: Implementá la lógica de validación en tu repositorio local
-4. **Hacer Commits Regulares**: Guardá tu progreso con commits descriptivos
-5. **Crear Pull Request**: 
-   - Una vez completada tu implementación, creá un **Pull Request** en tu repositorio
-   - El PR debe incluir todos tus cambios de la rama `main` o `master`
-   - Agregá una descripción detallada de tu implementación
-6. **Compartir el Enlace**: Envía el enlace del Pull Request al profesor por el medio indicado
-
-### Estructura del Pull Request
-
-Tu Pull Request debe incluir:
-- **Título descriptivo**: ej. "Implementación completa de validación UTXO"
-- **Descripción detallada** con:
-  - Resumen de qué implementaste
-  - Desafíos enfrentados y cómo los resolviste
-  - Cualquier decisión de diseño importante
-  - Instrucciones para probar tu código
-
-### Ejemplo de Descripción de PR:
-
-```markdown
-## Implementación de Validación UTXO
-
-### Funcionalidades Implementadas
-- ✅ Verificación de existencia de UTXO
-- ✅ Validación de balance de transacciones  
-- ✅ Verificación de firmas digitales
-- ✅ Prevención de doble gasto
-- ✅ [BONUS] Codificación binaria (si aplicable)
-
-### Desafíos y Soluciones
-- Explica cualquier problema técnico que enfrentaste
-- Describe cómo lo resolviste
-
-### Pruebas
-- Todas las pruebas requeridas pasan: ✅
-- Ejecutar con: `npm test`
-```
-
-### Criterios de Calidad
-
 1. **Calidad de Código**: Escribir código limpio y legible con nombres de variables significativos
 2. **Comentarios**: Explicar lógica compleja y pasos de validación
 3. **Pruebas**: Asegurar que todas las pruebas requeridas pasen antes de la entrega
-4. **Documentación**: Incluir breve explicación de tu enfoque en el PR
+4. **Documentación**: Incluir breve explicación de tu enfoque
 
 ## Integridad Académica
 
