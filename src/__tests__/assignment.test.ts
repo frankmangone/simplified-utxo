@@ -253,28 +253,26 @@ describe('UTXO System Tests', () => {
 
         const result = validator.validateTransaction(transaction);
         expect(result.valid).toBe(false);
-        expect(result.errors.some(e => e.code === VALIDATION_ERRORS.NEGATIVE_AMOUNT)).toBe(true);
+        expect(result.errors.some(e => e.code === VALIDATION_ERRORS.ZERO_AMOUNT)).toBe(true);
       });
     });
 
     // 💡 BONUS CHALLENGE: Binary Encoding
     // Uncomment the describe.skip line below (remove .skip) when you're ready to implement binary encoding!
-    describe.skip('Binary Encoding', () => {
-      test('BONUS: should encode and decode transactions correctly', () => {
-        const aliceUTXOs = utxoPool.getUTXOsForOwner(alice.publicKey);
-        const transaction = TransactionBuilder.createTransaction(
-          [{ utxo: aliceUTXOs[0], privateKey: alice.privateKey }],
-          [
-            { amount: 300, recipient: bob.publicKey },
-            { amount: 700, recipient: alice.publicKey }
-          ]
-        );
+    test('BONUS: should encode and decode transactions correctly', () => {
+      const aliceUTXOs = utxoPool.getUTXOsForOwner(alice.publicKey);
+      const transaction = TransactionBuilder.createTransaction(
+        [{ utxo: aliceUTXOs[0], privateKey: alice.privateKey }],
+        [
+          { amount: 300, recipient: bob.publicKey },
+          { amount: 700, recipient: alice.publicKey }
+        ]
+      );
 
-        const encoded = BinaryEncoder.encodeTransaction(transaction);
-        const decoded = BinaryEncoder.decodeTransaction(encoded);
+      const encoded = BinaryEncoder.encodeTransaction(transaction);
+      const decoded = BinaryEncoder.decodeTransaction(encoded);
 
-        expect(decoded).toEqual(transaction);
-      });
+      expect(decoded).toEqual(transaction);
     });
   });
 });
